@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3D145A">
+<title>Rigo Healthcare Business Report 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p50:#F9F6FD;--p100:#F4EBFC;--p200:#EADBF8;--p300:#DBBEF4;--p400:#C294EC;--p500:#AB6CE1;
+  --p600:#984CD2;--p700:#803AB7;--p800:#6B3396;--p900:#5A2B79;--p950:#3D145A;
+  --ink:#21102F;--muted:#6E5F7E;--ease:cubic-bezier(.23,1,.32,1);
+  --deep:linear-gradient(135deg,#2F1842 0%,#683594 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Wix Madefor Display',system-ui,-apple-system,sans-serif;background:var(--p50);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:5;background:rgba(249,246,253,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top-in{max-width:680px;margin:0 auto;padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
+.back{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--p900);transition:background-color .15s}
+.back:hover{background:var(--p100)}
+.back[disabled]{opacity:.3;pointer-events:none}
+.chap{font-weight:600;font-size:14px;color:var(--p900);flex:1}
+.step{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--p200)}
+.bar i{display:block;height:100%;width:0;background:var(--p700);transition:width .45s var(--ease)}
+
+/* stage */
+.stage{max-width:680px;margin:0 auto;padding:92px 20px 150px}
+.q-title{font-size:clamp(22px,4.8vw,30px);line-height:1.22;font-weight:700;color:var(--p950);letter-spacing:-.025em;text-wrap:balance}
+.opts{margin-top:26px;display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid var(--p200);font-size:16px;line-height:1.35;transition:border-color .15s,background-color .15s,transform .12s var(--ease)}
+@media (hover:hover){.opt:hover{border-color:var(--p400)}}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--p100);color:var(--p800);transition:background-color .15s,color .15s}
+.opt.on{border-color:var(--p700);background:var(--p100)}
+.opt.on .k{background:var(--p700);color:#fff}
+.opt.multi .k svg{display:none}
+.opt.multi.on .k span{display:none}
+.opt.multi.on .k svg{display:block}
+.opt.off{opacity:.4}
+.other{margin-top:10px}
+.f{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--p200);background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.f:focus{border-color:var(--p700);box-shadow:0 0 0 4px rgba(128,58,183,.12)}
+.f::placeholder{color:#A99BB8}
+textarea.f{min-height:150px;resize:vertical;line-height:1.45}
+.field{margin-top:26px}
+
+/* chips: pair questions and states */
+.part{margin-top:28px}
+.part h3{font-size:15px;font-weight:700;color:var(--p800);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--p200);font-size:15px;line-height:1.2;transition:background-color .15s,border-color .15s,color .15s,transform .12s var(--ease)}
+.chip:active{transform:scale(.96)}
+@media (hover:hover){.chip:hover{border-color:var(--p400)}}
+.chip.on{background:var(--p700);border-color:var(--p700);color:#fff}
+.chip.tight.on{background:#B4235A;border-color:#B4235A}
+.chip.strong.on{background:#1C7C54;border-color:#1C7C54}
+.search{margin-top:24px;margin-bottom:14px}
+
+/* voice note */
+.voice{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--p100);color:var(--p800);font-weight:600;font-size:15px;transition:background-color .15s,transform .12s var(--ease)}
+.vbtn:active{transform:scale(.97)}
+.vbtn.rec{background:#FBE3EC;color:#B4235A}
+.dot{width:10px;height:10px;border-radius:50%;background:#B4235A;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.voice audio{height:40px;max-width:100%}
+.vdel{color:var(--muted);font-size:14px;font-weight:600;padding:8px}
+
+/* dock */
+.dock{position:fixed;inset:auto 0 0 0;z-index:5;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--p50) 72%,rgba(249,246,253,0))}
+.dock-in{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{height:52px;padding:0 28px;border-radius:14px;background:var(--p950);color:#fff;font-weight:600;font-size:16px;transition:transform .12s var(--ease),opacity .15s,background-color .15s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.3;pointer-events:none}
+.ghost{height:52px;padding:0 18px;border-radius:14px;color:var(--p800);font-weight:600;font-size:15px}
+.ghost:hover{background:var(--p100)}
+
+/* hero screens */
+.hero{min-height:100vh;min-height:100dvh;background:var(--deep);color:#fff;display:flex;align-items:center}
+.hero-in{max-width:680px;margin:0 auto;padding:48px 24px;width:100%}
+.hero h1{font-size:clamp(36px,7.5vw,60px);line-height:1.03;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.hero p{margin-top:18px;font-size:clamp(17px,2.6vw,19px);line-height:1.5;opacity:.86;max-width:34em}
+.meta{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.meta span{font-size:14px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.hero .actions{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-light{background:#fff;color:var(--p950)}
+.btn-line{height:52px;padding:0 22px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:600}
+.num{font-size:clamp(96px,24vw,170px);font-weight:800;line-height:.85;letter-spacing:-.05em;color:rgba(255,255,255,.16)}
+.chapters{margin-top:28px;display:flex;gap:6px}
+.chapters i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.18)}
+.chapters i.done{background:#fff}
+
+/* snapshot */
+.snap{margin-top:30px;border-radius:22px;padding:26px;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(20,4,40,.35)}
+.snap h2{font-size:20px;font-weight:800;color:var(--p950);letter-spacing:-.02em}
+.snap .who{margin-top:4px;color:var(--muted);font-size:15px}
+.snap dl{margin-top:18px;display:grid;gap:2px}
+.snap .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--p200)}
+.snap dt{color:var(--muted);font-size:14px}
+.snap dd{font-weight:600;font-size:15px;text-align:right;color:var(--p950)}
+.err{margin-top:10px;color:#B4235A;font-size:14px}
+
+/* motion */
+.enter{animation:inUp .34s var(--ease) both}
+.enter-back{animation:inDown .34s var(--ease) both}
+@keyframes inUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes inDown{from{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============ CONFIG ============ */
+// Paste the Apps Script web app URL here (Deploy → New deployment → Web app).
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbH1z5qdYA_k62aBq1AkCK2Zz-E_lnVKekeVUnlR8PDtWzs9lX45r6AWhMjZ7Wsx0x/exec';
+const STORE = 'rigo-hc-report-2026';
+
+/* ============ OPTION SETS ============ */
+const CHG = ['Increased significantly','Increased slightly','Stayed about the same','Decreased slightly','Decreased significantly','Not sure'];
+const FREQ = ['Never','Rarely','Occasionally','Frequently','Constantly'];
+const REV = ['Below ₦500,000','₦500,000 to under ₦1 million','₦1 million to under ₦10 million','₦10 million to under ₦50 million','₦50 million to under ₦100 million','₦100 million or more','Prefer not to say'];
+const SHARE = ['None (0%)','A small share (1% to 25%)','About a quarter to half (26% to 50%)','About half to three-quarters (51% to 75%)','Most (76% to 99%)','All (100%)','Not sure'];
+const CREDIT = ['None (0%)','A small share (1% to 25%)','About a quarter to half (26% to 50%)','About half to three-quarters (51% to 75%)','Most (76% to 100%)','Not sure'];
+const INSURED = ['Many more','Slightly more','About the same','Slightly fewer','Many fewer','Not sure'];
+const HMO_DAYS = ['Within 30 days','31 to 60 days','61 to 90 days','91 to 180 days','Over 180 days','It varies a lot','Not applicable'];
+const POWER = ['Under 5%','5% to 10%','11% to 20%','Over 20%','Not sure'];
+const QTR = ['Jan to Mar','Apr to Jun','Jul to Sep','Oct to Dec','Fairly consistent all year'];
+const PAYDAYS = ['Under 14 days','15 to 30 days','31 to 60 days','61 to 90 days','Over 90 days'];
+const FASTSLOW = ['Faster','About the same','Slower','Not sure'];
+const PRICE_PCT = ['Under 5%','5% to 15%','16% to 25%','26% to 40%','Over 40%','Not sure'];
+const YN = ['Yes','No'];
+const OTHER = 'Other (please specify)';
+const STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT (Abuja)','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
+const CHAPTERS = ['Your business','Money in 2026','Growth and outlook','Your sector','Wrap-up'];
+const CH_INTRO = [
+  'A few quick basics about what you run and where.',
+  'Revenue, costs, cash flow and financing this year.',
+  'Expansion, technology, regulation, staff and what you expect in 2027.',
+  'Questions written for your kind of business.',
+  'A few details about you, then your 2026 snapshot.'
+];
+
+/* ============ ROUTING HELPERS ============ */
+function mod(a){
+  const t = a['S1.1'] || '';
+  if (/pharmacy|PPMV/.test(t)) return 'A';
+  if (/Hospital|Clinic/.test(t)) return 'B';
+  if (/Diagnostic/.test(t)) return 'C';
+  if (/wholesaler|manufacturer/i.test(t)) return 'D';
+  if (/equipment/.test(t)) return 'E';
+  return null;
+}
+const NOUN = {'Community pharmacy':'pharmacy','PPMV/Chemist (patent and proprietary medicine vendor)':'shop','Hospital':'hospital','Clinic or primary healthcare centre':'clinic','Diagnostic centre or laboratory':'lab'};
+const your = a => 'your ' + (NOUN[a['S1.1']] || 'business');
+const raisedPrices = a => /^Yes/.test(a['S3.4'] || '');
+
+/* ============ QUESTIONS ============ */
+const ITEMS = [];
+let CUR = 1;
+const chapter = n => { CUR = n; ITEMS.push({kind:'chapter', ch:n}); };
+const Q = o => { o.kind = 'q'; o.ch = CUR; o.type = o.type || 'single'; ITEMS.push(o); };
+
+/* --- Chapter 1: Your business --- */
+chapter(1);
+Q({id:'S1.1', title:'What type of healthcare business do you run? If you run more than one, pick the one that earns the most.', options:['Community pharmacy','PPMV/Chemist (patent and proprietary medicine vendor)','Hospital','Clinic or primary healthcare centre','Diagnostic centre or laboratory','Pharmaceutical wholesaler or distributor','Pharmaceutical manufacturer','Medical equipment or medical supplies business','Other healthcare business (please specify)']});
+Q({id:'S1.2', type:'state', title:a=>`Which state is ${your(a)} in?`});
+Q({id:'S1.3', type:'text', title:'Which city, town or LGA?', placeholder:'e.g. Benin City'});
+Q({id:'S1.4', title:a=>`How would you describe the area ${your(a)} is in?`, options:['Urban','Semi-urban','Rural']});
+Q({id:'S1.5', title:a=>`How long has ${your(a)} been operating?`, options:['Less than 1 year','1 to 3 years','4 to 7 years','8 to 15 years','Over 15 years']});
+Q({id:'S1.6', title:'Is your business registered with CAC and licensed by the relevant regulator (PCN, MDCN, NAFDAC, MLSCN, state health agencies)?', options:['Yes, fully registered and licensed','Registered with CAC but not fully licensed','Licensed but not registered with CAC','Neither','Not sure']});
+Q({id:'S1.7', title:'How many locations or branches do you operate?', options:['1','2 to 3','4 to 10','More than 10']});
+Q({id:'S1.8', title:'How many people work in the business, including you?', options:['Just me','2 to 5','6 to 10','11 to 25','26 to 100','Over 100']});
+Q({id:'S1.9', title:'What is your role in the business?', options:['Owner and day-to-day operator','Owner, not involved day to day','Manager or administrator','Other']});
+
+/* --- Chapter 2: Money in 2026 --- */
+chapter(2);
+Q({id:'S2.1', title:a=>`How has revenue at ${your(a)} changed so far in 2026 compared with 2025?`, options:CHG});
+Q({id:'S2.2', type:'pair', title:'Roughly what has your average monthly revenue been?', parts:[{id:'S2.2',label:'2026 so far',options:REV},{id:'S2.3',label:'2025',options:REV}]});
+Q({id:'S2.4', title:'How has what your customers or patients can afford to spend changed since 2025?', options:['Improved significantly','Improved slightly','Stayed about the same','Worsened slightly','Worsened significantly','Not sure']});
+Q({id:'S2.5', title:'What is your estimated profit margin so far in 2026?', options:['Under 5%','5% to 15%','16% to 25%','26% to 40%','Over 40%',"I don't track this","I can't say accurately"]});
+Q({id:'S2.6', title:'Has your profit margin changed compared with 2025?', options:['It has improved','It has stayed the same','It has worsened','Not sure']});
+Q({id:'S2.7', type:'long', opt:true, title:'What are your two or three best-selling products or services?'});
+Q({id:'S2.8', title:'What has been your single biggest business challenge in 2026?', options:['Rising costs','Cash flow','Access to financing','Exchange rate','Power or energy costs','Regulation and compliance','Competition','Insecurity','Staff shortages',"Customers' ability to pay",'Delayed payments from HMOs or institutions',OTHER]});
+Q({id:'S3.1', type:'multi', title:'Which operating costs went up significantly in 2026?', options:['Inventory or stock','Energy and fuel','Salaries','Rent','Equipment','Transport and logistics','Compliance and licensing','Taxes and levies','Loan repayments','Security',OTHER]});
+Q({id:'S3.2', title:'What is your single largest monthly business expense?', options:['Inventory or restocking','Rent','Staff salaries','Electricity or generator fuel','Transport or logistics','Loan repayment',OTHER]});
+Q({id:'S3.3', title:'Has the exchange rate affected your costs this year?', options:['Significantly','Somewhat','Not much','Not applicable']});
+Q({id:'S3.4', title:'Did you raise your prices or charges in 2026?', options:['Yes, more than once','Yes, once','No']});
+Q({id:'S3.5', if:raisedPrices, title:'By roughly how much on average?', options:PRICE_PCT});
+Q({id:'S3.6', title:'Did you change suppliers or how you source because of cost pressure?', options:YN});
+Q({id:'S4.1', title:'What was your biggest cash-flow challenge in 2026?', options:['Customers unable to pay','Slow payments from HMOs or institutions','High cost of restocking','Difficulty accessing credit','Irregular sales','Inadequate financial planning',OTHER]});
+Q({id:'S4.2', title:'How often do cash shortages affect restocking, salaries or paying suppliers?', options:FREQ});
+Q({id:'S4.3', type:'pair', title:'When in the year is cash tightest, and when is it strongest?', parts:[{id:'S4.3',label:'Tightest',options:QTR,cls:'tight'},{id:'S4.4',label:'Strongest',options:QTR,cls:'strong'}]});
+Q({id:'S4.5', type:'long', opt:true, title:'Why do you think you earn more or less at those times?'});
+Q({id:'S5.1', title:'Did your business look for external financing in 2026?', options:YN});
+const sought = a => a['S5.1'] === 'Yes';
+Q({id:'S5.2', if:sought, type:'multi', title:'What type of financing did you look for?', options:['Working capital','Equipment financing','Financing against HMO claims or receivables','Purchase order financing','Expansion financing',OTHER]});
+Q({id:'S5.3', if:sought, type:'multi', title:'Where did you get it from?', options:['Commercial bank','Microfinance bank','Fintech or digital lender','Cooperative or thrift (ajo)','Family and friends','Trade credit from suppliers','Government or development programme',OTHER]});
+Q({id:'S5.4', if:sought, title:'How many times did you seek financing in 2026?', options:['Once','2 to 3 times','4 to 5 times','6 to 10 times','More than 10 times','Not sure']});
+Q({id:'S5.5', if:sought, type:'multi', title:'What was the financing used for?', options:['Restocking or inventory','Equipment purchase','Expansion','Salaries','Rent','Debt repayment','Working capital',OTHER]});
+Q({id:'S5.6', if:sought, title:'Were you able to get the full amount you needed?', options:['Full amount','Partial amount','Declined','Not every time']});
+const funded = a => sought(a) && a['S5.6'] && a['S5.6'] !== 'Declined';
+Q({id:'S5.7', if:a=>sought(a)&&['Partial amount','Declined','Not every time'].includes(a['S5.6']), type:'long', opt:true, title:'What reason were you given for being declined or given less, if any?'});
+Q({id:'S5.8', if:funded, title:'How long did it take from application to receiving the money?', options:['Within 48 hours','3 to 7 days','1 to 2 weeks','2 to 4 weeks','Over a month']});
+Q({id:'S5.9', if:funded, type:'text', opt:true, title:'What interest rate or cost did you pay?', placeholder:'e.g. 3% per month or 25% per year'});
+Q({id:'S5.10', if:funded, title:'What was the repayment period?', options:['Under 3 months','3 to 6 months','7 to 12 months','13 to 24 months','Over 24 months']});
+Q({id:'S5.11', if:funded, title:'How has repayment been?', options:['Very easy','Manageable','Difficult','We missed or restructured payments']});
+Q({id:'S5.12', if:a=>a['S5.1']==='No', type:'multi', title:'Why did you not seek financing in 2026?', options:["Didn't need it",'Interest rates too high',"Don't trust lenders",'Too much paperwork',"Don't think I'd qualify",'Prefer to grow with my own funds','Too risky for me and my business',"Wasn't aware of options",OTHER]});
+Q({id:'S5.13', title:'Whatever you have used so far, how would you prefer to finance your business?', options:['Personal or business savings','Bank loan','Microfinance bank loan','Fintech or digital lender','Government grant or financing programme','Family and friends','Supplier credit','Investor or partner funding','I prefer not to use external financing','Not sure','Other']});
+Q({id:'S5.14', title:'Have you ever been unable to expand or restock because you could not get financing?', options:YN});
+Q({id:'S5.15', title:'Do you have a business bank account separate from your personal finances?', options:YN});
+Q({id:'S5.17', title:'How many times does your business typically take a loan in a year?', options:["I don't take out loans",'Once a year','2 to 3 times a year','4 to 5 times a year','More than 5 times a year','Prefer not to say']});
+
+/* --- Chapter 3: Growth and outlook --- */
+chapter(3);
+Q({id:'S6.1', title:'Did you expand your services, staff, inventory or space in 2026?', options:YN});
+Q({id:'S6.2', if:a=>a['S6.1']==='Yes', type:'text', opt:true, title:'What did you add?'});
+Q({id:'S6.3', if:a=>a['S6.1']==='No', title:'What was the main reason you did not expand?', options:['Lack of funds','Uncertain economy','High costs','Satisfied with current size','Regulatory hurdles',OTHER]});
+Q({id:'S6.4', title:a=>`Do you plan to expand ${your(a)} in 2027?`, options:['Yes','No','Not decided']});
+Q({id:'S6.5', title:'What would most help your business grow next year?', options:['Access to affordable financing','Lower costs','Better infrastructure and power','Regulatory support','Better business and financial training','Faster payment from HMOs and institutions',OTHER]});
+Q({id:'S7.1', type:'multi', title:'Which technologies did you start using in 2026?', options:['POS or digital payments','Inventory management software','Accounting software','Electronic health or patient records','Telemedicine or remote consultation','WhatsApp Business or social media for customers','Online ordering or delivery','A centralised business platform','None']});
+Q({id:'S7.4', title:'How long has your business been using digital tools to track stock, sales or transactions?', options:['Less than 1 year','1 to 2 years','3 to 5 years','6 to 10 years','More than 10 years',"We don't use digital tools yet"]});
+Q({id:'S7.2', title:'What is the biggest barrier to using more digital tools?', options:['Added cost','Lack of knowledge','Unreliable internet or power',"Don't see the need",'Staff resistance','Data security worries',OTHER]});
+Q({id:'S7.7', title:'Roughly how much do you spend on software and digital tools each month?', options:['Nothing','Under ₦10,000','₦10,000 to ₦50,000','₦50,000 to ₦200,000','Over ₦200,000']});
+Q({id:'S7.5', type:'long', opt:true, title:'If you could have one tool that would help your business right now, what would it be?'});
+Q({id:'S7.6', if:a=>!!(a['S7.5']||'').trim()||!!S.voice['S7.5'], type:'long', opt:true, title:'What would that tool need to do for you to actually use it, and what would stop you?'});
+Q({id:'S8.1', title:'If you were audited today, would you be fully licensed and compliant?', options:['Yes','No','It is in progress']});
+Q({id:'S8.2', if:a=>a['S8.1']&&a['S8.1']!=='Yes', title:'What is the main barrier to full compliance?', options:['Cost of licensing','Complicated or slow process','Not aware of the full requirements',OTHER]});
+Q({id:'S8.3', title:'Has regulatory compliance become more or less demanding than in 2025?', options:['Much more demanding','Slightly more demanding','About the same','Slightly less demanding','Much less demanding']});
+Q({id:'S8.4', title:'Does your type of healthcare business get adequate government support or funding access?', options:['Yes, adequate','Somewhat','No, inadequate','Not aware of any support available']});
+Q({id:'S8.5', title:'Are you aware of any government healthcare financing programmes?', options:YN});
+Q({id:'S8.6', if:a=>a['S8.5']==='Yes', type:'text', opt:true, title:'Which ones?'});
+Q({id:'S9.1', title:'Have you struggled to find or keep qualified staff in 2026?', options:['Yes, significantly','Somewhat','No']});
+Q({id:'S9.2', title:'Have you lost staff to japa or to other employers in 2026?', options:['Yes, a few','Yes, a lot of them','No']});
+Q({id:'S10.1', title:'Roughly what share of your staff are women?', options:['None (0%)','1% to 25%','26% to 50%','51% to 75%','76% to 99%','All (100%)','Not sure']});
+Q({id:'S11.1', title:'Do you compete with unlicensed providers near you, such as unlicensed medicine shops, quack clinics or roadside labs?', options:YN});
+Q({id:'S11.2', if:a=>a['S11.1']==='Yes', type:'long', opt:true, title:'How has that affected your business?'});
+Q({id:'S11.3', title:'Has the number of unlicensed competitors in your area gone up or down in 2026?', options:['Increased a lot','Increased slightly','Stayed the same','Decreased slightly','Decreased a lot','Not sure']});
+Q({id:'S12.1', title:'What do you expect to be your biggest challenge in 2027?', options:['Rising costs','Access to financing','Competition','Regulation','Currency and exchange rate','Insecurity','Staff shortages',OTHER]});
+Q({id:'S12.2', type:'long', opt:true, title:'What do you see as the biggest business opportunity in 2027?'});
+Q({id:'S12.3', type:'long', opt:true, title:'What is one thing you wish policymakers or lenders understood about running a healthcare business in Nigeria?'});
+Q({id:'S12.4', type:'text', opt:true, title:'Did anything about running your business in 2026 surprise you, good or bad?'});
+
+/* --- Chapter 4: Your sector (modules) --- */
+chapter(4);
+const M = (m, o) => { o.mod = m; Q(o); };
+// Module A: pharmacies and PPMVs
+M('A',{id:'A.1', type:'multi', max:3, title:'Which product categories sell fastest? Pick up to 3.', options:['Antimalarials','Antibiotics','Pain relievers and anti-inflammatories','Cough, cold and flu','Chronic disease medication (diabetes, hypertension, etc.)','Vitamins and supplements','Maternal, baby and child health','Skin and personal care','Family planning and reproductive health','Test kits and medical consumables',OTHER]});
+M('A',{id:'A.2', title:'Has the mix of what customers buy changed since 2025?', options:['Yes, significantly','Yes, somewhat','No, mostly the same','Not sure']});
+M('A',{id:'A.3', if:a=>/^Yes/.test(a['A.2']||''), type:'multi', title:'What changes have you noticed?', options:['More chronic disease medication','More self-medication for common illnesses','More antibiotic purchases','More vitamins and supplements','More beauty products','More demand for cheaper or generic alternatives','Smaller quantities or part-packs','More customers asking to pay later','Fewer filled prescriptions','More requests for health screening at the counter',OTHER]});
+M('A',{id:'A.4', title:'Compared with 2025, are you seeing more or fewer insured (HMO) customers?', options:[...INSURED,'We do not serve insured patients']});
+M('A',{id:'A.5', title:'How has what an average customer spends per visit changed since 2025?', options:CHG});
+M('A',{id:'A.6', title:'How often do customers ask to pay later or buy on credit?', options:FREQ});
+M('A',{id:'A.8', if:raisedPrices, type:'multi', max:2, title:'How have most customers responded to your price increases? Pick up to 2.', options:['Bought the same amount','Bought less','Switched to cheaper brands','Asked for part-packs','Went to unlicensed sellers','Delayed buying','Not sure']});
+M('A',{id:'A.9', title:'How often do you restock?', options:['Daily','Weekly','Every two weeks','Monthly','Less often than monthly']});
+M('A',{id:'A.10', type:'multi', title:'Where do you buy most of your stock?', options:['Licensed wholesalers or distributors','Large drug markets (e.g. Onitsha Bridgehead, Idumota)','Directly from manufacturers','Importers','Other pharmacies','Online or B2B ordering platforms',OTHER]});
+M('A',{id:'A.11', title:'Is it harder or easier to get the products you need than in 2025?', options:['Much harder','Slightly harder','About the same','Slightly easier','Much easier']});
+M('A',{id:'A.12', type:'text', opt:true, title:'Which products have been hardest to get or most often out of stock?'});
+M('A',{id:'A.13', title:'What share of your stock is imported or made from imported ingredients?', options:SHARE});
+M('A',{id:'A.14', title:'Have you come across fake, expired or substandard products in your supply chain in 2026?', options:['Yes, often','Yes, occasionally','Once or twice','No','Not sure']});
+M('A',{id:'A.15', type:'multi', title:'Which services do you offer besides dispensing?', options:['Health screening (BP, sugar, etc.)','Vaccinations','Home delivery','Telepharmacy or online consultation','Chronic disease management or refill programmes','None',OTHER]});
+const servesHMO = a => a['A.4'] && a['A.4'] !== 'We do not serve insured patients';
+M('A',{id:'A.16', if:servesHMO, title:'How long does HMO reimbursement typically take?', options:HMO_DAYS.slice(0,6)});
+M('A',{id:'A.17', if:servesHMO, title:'Is reimbursement faster or slower than in 2025?', options:['Faster now','About the same','Slower now','Not sure']});
+M('A',{id:'A.18', if:servesHMO, title:'Roughly what share of your HMO claims are queried, reduced or rejected?', options:['Under 5%','5% to 15%','16% to 30%','Over 30%','Not sure']});
+// Module B: hospitals and clinics
+M('B',{id:'B.1', type:'multi', title:'Which services do you offer?', options:['General outpatient consultation','Inpatient care','Maternity','Surgery','Emergency','Dental','Eye care','Laboratory','Radiology or imaging','In-house pharmacy','Physiotherapy','Specialist clinics','Telemedicine',OTHER]});
+M('B',{id:'B.2', title:a=>`How has patient volume at ${your(a)} changed since 2025?`, options:CHG});
+M('B',{id:'B.3', title:'Which best describes your patient mix?', options:['Mostly out of pocket','More out of pocket than insured','About equal','More insured than out of pocket','Mostly insured or corporate','Not sure']});
+M('B',{id:'B.4', title:'Compared with 2025, are you seeing more or fewer insured patients?', options:INSURED});
+M('B',{id:'B.5', title:'How many HMOs do you currently work with?', options:['None','1 to 2','3 to 5','6 to 10','More than 10']});
+const hasHMO = a => a['B.5'] && a['B.5'] !== 'None';
+M('B',{id:'B.6', if:hasHMO, title:'How long does HMO payment typically take after you submit a claim?', options:HMO_DAYS.slice(0,6)});
+M('B',{id:'B.7', if:hasHMO, title:'Is HMO payment faster or slower than in 2025?', options:FASTSLOW});
+M('B',{id:'B.8', if:hasHMO, title:'Roughly what share of your HMO claims are queried, reduced or rejected?', options:['Under 5%','5% to 15%','16% to 30%','Over 30%','Not sure']});
+M('B',{id:'B.9', if:hasHMO, type:'multi', title:'How do delayed payments affect your operations?', options:['Delayed restocking','Delayed staff salaries','We borrow to cover the gap','We limit services to HMO patients','We stopped working with an HMO','It limits our expansion','Not much']});
+M('B',{id:'B.10', type:'multi', max:3, title:'Which costs rose the most in 2026? Pick up to 3.', options:['Staff salaries','Electricity or generator fuel','Drugs and consumables','Equipment maintenance','Rent','Medical waste disposal','Licensing and levies','Loan repayments','Other']});
+M('B',{id:'B.11', title:'What is your main source of power?', options:['Public grid with generator backup','Mostly generator','Solar or inverter hybrid','Mostly solar',OTHER]});
+M('B',{id:'B.12', title:'Roughly what share of your revenue goes to power?', options:POWER});
+M('B',{id:'B.13', title:'How often do patients delay treatment, ask to pay in instalments, or leave early because of cost?', options:FREQ});
+M('B',{id:'B.14', title:'Did you buy, lease or upgrade medical equipment in 2026?', options:YN});
+M('B',{id:'B.15', if:a=>a['B.14']==='No', title:'Why not?', options:['Lack of funds','Too expensive because of the exchange rate','Not needed','Could not source it',OTHER]});
+M('B',{id:'B.16', type:'multi', max:3, title:'Which roles are hardest to hire or keep? Pick up to 3.', options:['Doctors','Nurses and midwives','Lab scientists','Pharmacists','Radiographers','Specialists or consultants','Administrative staff',OTHER]});
+M('B',{id:'B.17', type:'text', opt:true, title:'Which services are growing fastest for you, and which are declining?'});
+// Module C: diagnostics and labs
+M('C',{id:'C.1', type:'multi', title:'Which services do you offer?', options:['Haematology and clinical chemistry','Microbiology','Radiology (X-ray, ultrasound)','CT or MRI','Cardiology (ECG, echo)','Molecular or genetic testing','Home sample collection','Corporate wellness screening',OTHER]});
+M('C',{id:'C.2', title:'How has your test or patient volume changed since 2025?', options:CHG});
+M('C',{id:'C.3', type:'multi', max:3, title:'Which tests or services are most requested? Pick up to 3.', options:['Malaria and typhoid tests','Full blood count','Diabetes tests','Antenatal profile','HIV and hepatitis tests','Hormonal tests','Imaging scans','Pre-employment or medical fitness exams','Cancer screening',OTHER]});
+M('C',{id:'C.4', type:'multi', max:2, title:'Where do most of your clients come from? Pick up to 2.', options:['Walk-ins','Referrals from doctors or hospitals','HMOs','Corporate clients','Government or NGO programmes','Online or social media',OTHER]});
+M('C',{id:'C.5', title:'Compared with 2025, are you seeing more or fewer insured clients?', options:INSURED});
+M('C',{id:'C.6', title:'What share of your reagents and consumables is imported?', options:SHARE});
+M('C',{id:'C.7', title:'How much have reagent and consumable prices risen since January 2025?', options:PRICE_PCT});
+M('C',{id:'C.8', title:'Who services your main equipment?', options:['The original manufacturer or agent','Local engineers','In-house staff','Other']});
+M('C',{id:'C.9', title:'How have equipment servicing and replacement costs changed since 2025?', options:CHG});
+M('C',{id:'C.10', title:'How do you mainly acquire equipment?', options:['Outright purchase','Lease','Equipment financing or loan','Supplier credit','Donated or shared','Other']});
+M('C',{id:'C.11', title:'Roughly what share of your revenue goes to power?', options:POWER});
+M('C',{id:'C.12', title:'What is the typical turnaround time for routine tests?', options:['Under 1 hour','Same day','Within 24 hours','2 to 3 days','Longer']});
+M('C',{id:'C.13', title:'Do clients expect faster results than they did in 2025?', options:['Yes','No','Not sure']});
+M('C',{id:'C.15', if:raisedPrices, title:'How have clients responded to your price increases?', options:['Same volume','Fewer tests per client','Asked for cheaper packages','Went to cheaper labs','Not sure']});
+M('C',{id:'C.16', title:'If you work with HMOs, how long does payment typically take?', options:HMO_DAYS});
+M('C',{id:'C.17', title:"Do hospitals' in-house labs or sample collection points compete with you?", options:['Yes, significantly','Somewhat','No']});
+// Module D: wholesalers, distributors, manufacturers
+M('D',{id:'D.1', type:'multi', title:'What best describes your role?', options:['Importer','Wholesaler','Distributor','Local manufacturer','Contract manufacturer','Repackager','Other']});
+M('D',{id:'D.2', type:'multi', title:'Which product categories do you handle?', options:['Prescription medicines','Over-the-counter medicines','Vitamins and supplements','Medical consumables','Diagnostic kits','Active ingredients and raw materials','Packaging materials','Other']});
+M('D',{id:'D.3', title:'What share of your products or inputs is imported?', options:SHARE});
+const imports = a => a['D.3'] && a['D.3'] !== 'None (0%)';
+M('D',{id:'D.4', if:imports, title:'Do you import more or less than in 2025?', options:['More','About the same','Less']});
+M('D',{id:'D.5', if:imports, type:'multi', title:'Where do you mainly source from?', options:['India','China','Europe or UK','USA','Other African countries','Local suppliers',OTHER]});
+M('D',{id:'D.6', title:'How much do exchange rate movements show up in your costs?', options:['Very significantly','Significantly','Slightly','Not at all']});
+M('D',{id:'D.7', title:'How quickly do you pass cost increases on to customers?', options:['Immediately','Within a month','In 1 to 3 months','After more than 3 months','We rarely pass them on']});
+M('D',{id:'D.9', type:'multi', title:'How has your inventory strategy changed?', options:['Holding more stock','Holding less stock','Ordering smaller quantities more often','Pre-ordering earlier','Stocking more local products','No change']});
+M('D',{id:'D.10', type:'multi', max:3, title:'Who are your main customers? Pick up to 3.', options:['Community pharmacies and PPMVs','Hospitals and clinics','Other wholesalers','Government institutions','NGOs and donor programmes','Export customers']});
+M('D',{id:'D.11', title:'What share of your sales is on credit?', options:CREDIT});
+const dCredit = a => a['D.11'] && a['D.11'] !== 'None (0%)';
+M('D',{id:'D.12', if:dCredit, title:'How long do credit customers typically take to pay?', options:PAYDAYS});
+M('D',{id:'D.13', if:dCredit, title:'Are customers paying faster or slower than in 2025?', options:FASTSLOW});
+M('D',{id:'D.14', if:dCredit, title:'What share of your sales became bad debt in 2026?', options:['None','Under 2%','2% to 5%','6% to 10%','Over 10%','Not sure']});
+M('D',{id:'D.15', title:'What terms do your suppliers give you?', options:['Full payment upfront','Part payment upfront','Credit terms','A mix']});
+M('D',{id:'D.16', title:'Have local alternatives to imported products become more available?', options:['Yes, significantly','Somewhat','No change','No, less available','Not sure']});
+M('D',{id:'D.17', type:'multi', max:3, title:'What are your biggest supply-chain constraints? Pick up to 3.', options:['Exchange rate and access to FX','Power and energy','Raw material availability','NAFDAC registration or approvals','Port or customs delays','Transport costs','Insecurity on distribution routes','Access to financing','Skilled labour',OTHER]});
+M('D',{id:'D.18', if:imports, title:'Roughly how long does it take for goods to clear the port?', options:['Under 1 week','1 to 2 weeks','3 to 4 weeks','Over 4 weeks']});
+M('D',{id:'D.19', if:imports, title:'Is port clearing faster or slower than in 2025?', options:['Faster','About the same','Slower']});
+// Module E: medical equipment and supplies
+M('E',{id:'E.1', type:'multi', title:'What do you mainly sell or service?', options:['Imaging equipment','Laboratory equipment','Hospital beds and furniture','Medical consumables (gloves, syringes, etc.)','Surgical instruments','Diagnostic test kits','Dental equipment','Patient monitors and critical care equipment','Power and solar systems for health facilities',OTHER]});
+M('E',{id:'E.2', title:'What share of what you sell is imported?', options:SHARE});
+M('E',{id:'E.3', title:'How do you price your products?', options:['In naira only','In dollars only','In naira, linked to the dollar rate','A mix']});
+M('E',{id:'E.4', type:'multi', max:3, title:'Who are your main customers? Pick up to 3.', options:['Private hospitals and clinics','Public hospitals','Pharmacies','Labs and diagnostic centres','Government agencies','NGOs and donor programmes','Individuals',OTHER]});
+M('E',{id:'E.5', title:'How has demand changed since 2025?', options:CHG});
+M('E',{id:'E.6', type:'text', opt:true, title:'Which products are rising or falling in demand?'});
+M('E',{id:'E.7', title:'What share of your sales is on credit?', options:CREDIT});
+const eCredit = a => a['E.7'] && a['E.7'] !== 'None (0%)';
+M('E',{id:'E.8', if:eCredit, title:'How long do customers typically take to pay?', options:PAYDAYS});
+M('E',{id:'E.9', if:eCredit, title:'Are customers paying faster or slower than in 2025?', options:FASTSLOW});
+M('E',{id:'E.10', title:'What terms do your suppliers or manufacturers give you?', options:['Full payment in advance','Part payment in advance (30% to 50%)','Credit terms','A mix']});
+M('E',{id:'E.11', title:'How many months of stock do you typically hold?', options:['Under 1 month','1 to 3 months','4 to 6 months','Over 6 months']});
+M('E',{id:'E.12', title:'Has demand for servicing, spare parts or refurbished equipment changed since 2025?', options:CHG});
+M('E',{id:'E.13', title:'Do your customers rely on equipment financing or leasing?', options:['Yes, mostly','Some do','Rarely','Not sure']});
+M('E',{id:'E.14', title:'Do you offer instalment plans yourself?', options:YN});
+M('E',{id:'E.15', type:'multi', title:'How has the exchange rate affected your business?', options:['Higher replacement costs','Lost sales because of higher prices','Customers delaying purchases','Supplier restrictions','Reduced margins','Not much']});
+M('E',{id:'E.16', type:'multi', max:3, title:'What are your biggest operating challenges? Pick up to 3.', options:['Exchange rate and access to FX','Port and customs delays','Registering devices with NAFDAC',"Customers' payment delays",'Unregistered or cheaper competitors','Access to financing','Power and infrastructure','Insecurity',OTHER]});
+
+/* --- Chapter 5: Wrap-up --- */
+chapter(5);
+Q({id:'S1.10', title:'What is your gender?', options:['Male','Female','Prefer not to say']});
+Q({id:'S1.11', title:'What is your age range?', options:['Under 25','25 to 34','35 to 44','45 to 54','55 and above','Prefer not to say']});
+Q({id:'S10.2', if:a=>a['S1.10']&&a['S1.10']!=='Male', title:'Are you a woman business owner?', options:YN});
+Q({id:'S10.3', if:a=>a['S10.2']==='Yes', type:'long', opt:true, title:'Have you faced challenges getting financing or growing the business that you believe are tied to gender?'});
+Q({id:'S10.4', type:'long', opt:true, title:"Do you think a business owner's gender affects how they approach borrowing?"});
+Q({id:'C.1', title:'Would you like a copy of the findings?', options:YN});
+Q({id:'C.2', if:a=>a['C.1']==='Yes', type:'email', title:'Where should we send them?', placeholder:'you@example.com'});
+Q({id:'C.3', title:'May we contact you for a short follow-up conversation?', options:YN});
+Q({id:'C.4', if:a=>a['C.3']==='Yes', type:'text', inputmode:'tel', title:'Best phone number or email for that?', placeholder:'Phone or email'});
+
+const QS = ITEMS.filter(i => i.kind === 'q');
+
+/* ============ STATE ============ */
+let S = load() || fresh();
+function fresh(){ return {sid: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)), started: new Date().toISOString(), pos:-1, hist:[], answers:{}, other:{}, voice:{}, done:false}; }
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE)); }catch(e){ return null; } }
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(S)); }
+  catch(e){ try{ localStorage.setItem(STORE, JSON.stringify({...S, voice:{}})); }catch(_){} }
+}
+
+function visible(item){
+  const a = S.answers;
+  if (item.kind === 'chapter') return item.ch !== 4 || !!mod(a);
+  if (item.mod && mod(a) !== item.mod) return false;
+  return !item.if || !!item.if(a);
+}
+const visibleQs = () => QS.filter(visible);
+const title = q => typeof q.title === 'function' ? q.title(S.answers) : q.title;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isOther = o => /please specify/.test(o);
+const label = o => isOther(o) ? 'Other' : o;
+const EXCL = /^(None|Not much|No change|Not sure)/;
+
+/* ============ NAVIGATION ============ */
+let dir = 1;
+function go(pos, back){ dir = back ? -1 : 1; S.pos = pos; save(); render(); window.scrollTo(0,0); }
+function next(){
+  for (let j = S.pos + 1; j < ITEMS.length; j++){
+    if (visible(ITEMS[j])){
+      S.hist.push(S.pos);
+      if (ITEMS[j].kind === 'chapter') sync('in progress');
+      return go(j);
+    }
+  }
+  submit();
+}
+function back(){ if (!S.hist.length) return; go(S.hist.pop(), true); }
+
+/* ============ RENDER ============ */
+const app = document.getElementById('app');
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+const MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>';
+
+let atWelcome = !S.done;
+function render(){
+  if (S.done) return renderThanks();
+  if (atWelcome || S.pos < 0) return renderWelcome();
+  const item = ITEMS[S.pos];
+  if (item.kind === 'chapter') return renderChapter(item.ch);
+  renderQ(item);
+}
+
+function renderWelcome(){
+  const resume = Object.keys(S.answers).length > 0;
+  app.innerHTML = `<section class="hero"><div class="hero-in enter">
+    <h1>Healthcare Business Report 2026</h1>
+    <p>How did 2026 really go for healthcare businesses in Nigeria? Tell us in about 12 minutes and get your own business snapshot at the end.</p>
+    <div class="meta"><span>5 short chapters</span><span>Confidential</span><span>Saves as you go</span></div>
+    <div class="actions">
+      <button class="btn btn-light" data-act="start">${resume ? 'Continue where you left off' : 'Start'}</button>
+      ${resume ? '<button class="btn-line" data-act="restart">Start over</button>' : ''}
+    </div></div></section>`;
+}
+
+function renderChapter(n){
+  const chs = [1,2,3,4,5].filter(c => c !== 4 || mod(S.answers));
+  const idx = chs.indexOf(n);
+  app.innerHTML = `<section class="hero"><div class="hero-in ${dir>0?'enter':'enter-back'}">
+    <div class="num">0${idx+1}</div>
+    <h1 style="margin-top:8px">${CHAPTERS[n-1]}</h1>
+    <p>${CH_INTRO[n-1]}</p>
+    <div class="chapters">${chs.map((c,i)=>`<i class="${i<=idx?'done':''}"></i>`).join('')}</div>
+    <div class="actions">
+      <button class="btn btn-light" data-act="next">${idx === 0 ? "Let's go" : 'Continue'}</button>
+      ${S.hist.length ? '<button class="btn-line" data-act="back">Back</button>' : ''}
+    </div></div></section>`;
+}
+
+function chrome(q, body){
+  const vq = visibleQs(), i = vq.indexOf(q);
+  const pct = Math.round((i / vq.length) * 100);
+  return `<header class="top"><div class="top-in">
+      <button class="back" data-act="back" aria-label="Back" ${S.hist.length?'':'disabled'}>${ARROW}</button>
+      <div class="chap">${CHAPTERS[q.ch-1]}</div><div class="step">${pct}%</div>
+    </div><div class="bar"><i style="width:${pct}%"></i></div></header>
+    <main class="stage"><div class="${dir>0?'enter':'enter-back'}">
+      <h2 class="q-title">${esc(title(q))}</h2>${body}
+    </div></main>
+    <footer class="dock"><div class="dock-in">
+      <button class="btn" data-act="cont" id="cont">${contLabel(q)}</button>
+      ${q.opt ? '<button class="ghost" data-act="skip">Skip</button>' : ''}
+    </div></footer>`;
+}
+
+function optBtn(o, i, on, multi, off){
+  return `<button class="opt ${multi?'multi':''} ${on?'on':''} ${off?'off':''}" data-act="pick" data-i="${i}">
+    <span class="k"><span>${String.fromCharCode(65+i)}</span>${multi?CHECK:''}</span><span>${esc(label(o))}</span></button>`;
+}
+
+function renderQ(q){
+  const a = S.answers, v = a[q.id];
+  let body = '';
+  if (q.type === 'single' || q.type === 'multi'){
+    const multi = q.type === 'multi', sel = multi ? (v || []) : [v];
+    const full = multi && q.max && sel.length >= q.max;
+    body = `<div class="opts">${q.options.map((o,i)=>optBtn(o,i,sel.includes(o),multi,full && !sel.includes(o))).join('')}</div>`;
+    if (q.options.some(isOther)){
+      const show = sel.some(isOther);
+      body += `<input class="f other ${show?'':'hidden'}" id="other" placeholder="Tell us" value="${esc(S.other[q.id]||'')}">`;
+    }
+  } else if (q.type === 'pair'){
+    body = q.parts.map(p => `<div class="part"><h3>${esc(p.label)}</h3><div class="chips">${
+      p.options.map((o,i)=>`<button class="chip ${p.cls||''} ${a[p.id]===o?'on':''}" data-act="pair" data-p="${p.id}" data-i="${i}">${esc(o)}</button>`).join('')
+    }</div></div>`).join('');
+  } else if (q.type === 'state'){
+    body = `<input class="f search" id="stateq" placeholder="Search states" autocomplete="off">
+      <div class="chips" id="states">${STATES.map(s=>`<button class="chip ${v===s?'on':''}" data-act="state" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+  } else if (q.type === 'long'){
+    body = `<div class="field"><textarea class="f" id="txt" placeholder="Type your answer">${esc(v||'')}</textarea></div><div class="voice" id="voice">${voiceUI(q.id)}</div>`;
+  } else {
+    const t = q.type === 'email' ? 'email' : 'text';
+    body = `<div class="field"><input class="f" id="txt" type="${t}" ${q.inputmode?`inputmode="${q.inputmode}"`:''} placeholder="${esc(q.placeholder||'')}" value="${esc(v||'')}" autocomplete="off"></div>`;
+  }
+  app.innerHTML = chrome(q, body);
+  refreshCont(q);
+  const txt = document.getElementById('txt');
+  if (txt && matchMedia('(hover:hover)').matches) txt.focus();
+}
+
+function contLabel(q){
+  if (q.type === 'multi' && q.max){ const n = (S.answers[q.id]||[]).length; return n ? `Continue · ${n} of ${q.max}` : 'Continue'; }
+  return isLast(q) ? 'Finish' : 'Continue';
+}
+function isLast(q){ const vq = visibleQs(); return vq[vq.length-1] === q; }
+
+function valid(q){
+  const a = S.answers, v = a[q.id];
+  if (q.type === 'single') return !!v && (!isOther(v) || !!(S.other[q.id]||'').trim());
+  if (q.type === 'multi') return !!(v && v.length) && (!v.some(isOther) || !!(S.other[q.id]||'').trim());
+  if (q.type === 'pair') return q.parts.every(p => !!a[p.id]);
+  if (q.type === 'state') return !!v;
+  if (q.type === 'email') return q.opt ? true : /^\S+@\S+\.\S+$/.test(v||'');
+  if (q.type === 'long') return q.opt || !!(v||'').trim() || !!S.voice[q.id];
+  return q.opt || !!(v||'').trim();
+}
+function refreshCont(q){
+  const b = document.getElementById('cont'); if (!b) return;
+  b.disabled = !valid(q); b.textContent = contLabel(q);
+}
+
+/* ============ VOICE NOTES ============ */
+let rec = null, recT = null, recStart = 0;
+function voiceUI(id){
+  if (rec && rec.qid === id) return `<button class="vbtn rec" data-act="vstop"><span class="dot"></span><span id="vt">0:00</span> Stop</button>`;
+  if (S.voice[id]) return `<audio controls src="${S.voice[id]}"></audio><button class="vdel" data-act="vdel">Delete</button>`;
+  if (!window.MediaRecorder || !navigator.mediaDevices) return '';
+  return `<button class="vbtn" data-act="vrec">${MIC} Record a voice note instead</button>`;
+}
+function refreshVoice(id){ const el = document.getElementById('voice'); if (el && ITEMS[S.pos].id === id) el.innerHTML = voiceUI(id); refreshCont(ITEMS[S.pos]); }
+async function startRec(id){
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m => MediaRecorder.isTypeSupported(m));
+    const r = new MediaRecorder(stream, mime ? {mimeType:mime, audioBitsPerSecond:32000} : {});
+    const chunks = []; r.qid = id;
+    r.ondataavailable = e => e.data.size && chunks.push(e.data);
+    r.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); clearInterval(recT); rec = null;
+      const fr = new FileReader();
+      fr.onload = () => { S.voice[id] = fr.result; save(); refreshVoice(id); };
+      fr.readAsDataURL(new Blob(chunks, {type: r.mimeType || 'audio/webm'}));
+    };
+    rec = r; r.start(); recStart = Date.now(); refreshVoice(id);
+    recT = setInterval(() => {
+      const s = Math.floor((Date.now() - recStart) / 1000);
+      const el = document.getElementById('vt'); if (el) el.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+      if (s >= 120) r.stop();
+    }, 250);
+  }catch(e){
+    const el = document.getElementById('voice'); if (el) el.innerHTML = '<div class="err">Microphone not available. You can type your answer instead.</div>';
+  }
+}
+
+/* ============ EVENTS ============ */
+app.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const act = t.dataset.act, q = ITEMS[S.pos];
+  if (act === 'start'){ atWelcome = false; if (S.pos >= 0) return render(); S.hist = []; return next(); }
+  if (act === 'restart'){ atWelcome = false; S = fresh(); save(); return next(); }
+  if (act === 'next') return next();
+  if (act === 'back') return back();
+  if (act === 'cont'){ if (valid(q)) { commitText(q); next(); } return; }
+  if (act === 'skip'){ delete S.answers[q.id]; delete S.voice[q.id]; return next(); }
+  if (act === 'pick') return pick(q, +t.dataset.i);
+  if (act === 'pair'){
+    const p = q.parts.find(p => p.id === t.dataset.p);
+    S.answers[p.id] = p.options[+t.dataset.i]; save();
+    t.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === t));
+    refreshCont(q);
+    if (valid(q) && t.dataset.p === q.parts[q.parts.length-1].id) setTimeout(next, 320);
+    return;
+  }
+  if (act === 'state'){
+    S.answers[q.id] = t.dataset.v; save();
+    document.querySelectorAll('#states .chip').forEach(c => c.classList.toggle('on', c === t));
+    return setTimeout(next, 260);
+  }
+  if (act === 'vrec') return startRec(q.id);
+  if (act === 'vstop'){ if (rec) rec.stop(); return; }
+  if (act === 'vdel'){ delete S.voice[q.id]; save(); return refreshVoice(q.id); }
+});
+
+function pick(q, i){
+  const o = q.options[i], otherEl = document.getElementById('other');
+  if (q.type === 'single'){
+    S.answers[q.id] = o; save();
+    document.querySelectorAll('.opt').forEach((b,j) => b.classList.toggle('on', j === i));
+    if (otherEl){ otherEl.classList.toggle('hidden', !isOther(o)); if (isOther(o)) otherEl.focus(); }
+    refreshCont(q);
+    if (!isOther(o)) setTimeout(() => { if (ITEMS[S.pos] === q) next(); }, 260);
+    return;
+  }
+  let sel = [...(S.answers[q.id] || [])];
+  if (sel.includes(o)) sel = sel.filter(x => x !== o);
+  else {
+    if (q.max && sel.length >= q.max) return;
+    if (EXCL.test(o)) sel = [o]; else sel = sel.filter(x => !EXCL.test(x)).concat(o);
+  }
+  S.answers[q.id] = sel; save();
+  const full = q.max && sel.length >= q.max;
+  document.querySelectorAll('.opt').forEach((b,j) => {
+    const on = sel.includes(q.options[j]);
+    b.classList.toggle('on', on); b.classList.toggle('off', !!full && !on);
+  });
+  if (otherEl){ const s = sel.some(isOther); otherEl.classList.toggle('hidden', !s); if (s && isOther(o)) otherEl.focus(); }
+  refreshCont(q);
+}
+
+function commitText(q){
+  const el = document.getElementById('txt');
+  if (el){ const v = el.value.trim(); if (v) S.answers[q.id] = v; else delete S.answers[q.id]; save(); }
+}
+
+app.addEventListener('input', e => {
+  const q = ITEMS[S.pos]; if (!q || q.kind !== 'q') return;
+  if (e.target.id === 'other'){ S.other[q.id] = e.target.value; save(); }
+  if (e.target.id === 'txt'){ S.answers[q.id] = e.target.value; save(); }
+  if (e.target.id === 'stateq'){
+    const s = e.target.value.toLowerCase();
+    document.querySelectorAll('#states .chip').forEach(c => c.classList.toggle('hidden', !c.textContent.toLowerCase().includes(s)));
+  }
+  refreshCont(q);
+});
+
+document.addEventListener('keydown', e => {
+  if (S.done) return;
+  const q = atWelcome ? null : ITEMS[S.pos], inField = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (e.key === 'Enter' && !e.shiftKey && document.activeElement.tagName !== 'TEXTAREA'){
+    if (atWelcome){ e.preventDefault(); atWelcome = false; if (S.pos >= 0) return render(); return next(); }
+    if (S.pos < 0 || (q && q.kind === 'chapter')){ e.preventDefault(); return next(); }
+    if (q && valid(q)){ e.preventDefault(); commitText(q); return next(); }
+  }
+  if (inField || !q || !/^(single|multi)$/.test(q.type) || e.metaKey || e.ctrlKey) return;
+  const i = e.key.toUpperCase().charCodeAt(0) - 65;
+  if (e.key.length === 1 && i >= 0 && i < q.options.length) pick(q, i);
+});
+
+/* ============ SHEET SYNC ============ */
+function columns(){
+  const cols = [];
+  for (const q of QS){
+    const base = typeof q.title === 'function' ? q.title({}) : q.title;
+    if (q.type === 'pair') q.parts.forEach(p => cols.push({key:p.id, h:`${p.id} · ${base} (${p.label})`}));
+    else cols.push({key:q.id, h:`${q.id} · ${base}`});
+    if (q.options && q.options.some(isOther)) cols.push({key:q.id+'#other', h:`${q.id} · Other (specified)`});
+    if (q.type === 'long') cols.push({key:q.id+'#voice', h:`${q.id} · Voice note`});
+  }
+  return cols;
+}
+function payload(status, withVoice){
+  const keep = new Set();
+  visibleQs().forEach(q => { (q.type === 'pair' ? q.parts.map(p=>p.id) : [q.id]).forEach(k => keep.add(k)); });
+  const answers = {}, voice = {}, cols = columns();
+  for (const c of cols){
+    const [id, extra] = c.key.split('#');
+    if (!keep.has(id)) continue;
+    if (!extra){ const v = S.answers[id]; if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) answers[c.h] = Array.isArray(v) ? v.join('; ') : v; }
+    else if (extra === 'other'){ const v = S.answers[id]; const sel = Array.isArray(v) ? v : [v]; if (sel.some(x => x && isOther(x)) && S.other[id]) answers[c.h] = S.other[id]; }
+    else if (extra === 'voice' && withVoice && S.voice[id]) voice[c.h] = S.voice[id];
+  }
+  const cur = ITEMS[S.pos];
+  answers['Business module'] = mod(S.answers) ? 'Module ' + mod(S.answers) : 'None (Other)';
+  return {sid:S.sid, status, started:S.started, last: cur ? (cur.id || 'Chapter ' + cur.ch) : '', device:navigator.userAgent, columns:['Business module', ...cols.map(c=>c.h)], answers, voice};
+}
+function sync(status){
+  if (!SCRIPT_URL) return Promise.resolve();
+  const withVoice = status === 'complete';
+  return fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', keepalive:!withVoice, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload(status, withVoice))}).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.pos >= 0 && !S.done) sync('in progress'); });
+
+async function submit(){
+  const b = document.getElementById('cont'); if (b){ b.disabled = true; b.textContent = 'Sending…'; }
+  await sync('complete');
+  S.done = true; save(); dir = 1; render(); window.scrollTo(0,0);
+}
+
+/* ============ THANKS + SNAPSHOT ============ */
+function renderThanks(){
+  const a = S.answers;
+  const short = s => (s || '—').replace(/ \(.*\)$/, '');
+  const fin = a['S5.1'] === 'Yes' ? (a['S5.6'] || 'Sought') : a['S5.1'] === 'No' ? 'Did not seek' : '—';
+  const rows = [
+    ['Revenue vs 2025', a['S2.1']],
+    ['Monthly revenue', a['S2.2']],
+    ['Biggest challenge', short(a['S2.8'] === OTHER ? (S.other['S2.8'] || 'Other') : a['S2.8'])],
+    ['Tightest cash', a['S4.3']],
+    ['Strongest cash', a['S4.4']],
+    ['Financing', fin],
+    ['Expanding in 2027', a['S6.4']],
+  ].filter(r => r[1]);
+  const url = location.href.split('#')[0];
+  const wa = 'https://wa.me/?text=' + encodeURIComponent(`I just added my business to Rigo's Healthcare Business Report 2026. If you run a healthcare business in Nigeria, add yours: ${url}`);
+  app.innerHTML = `<section class="hero"><div class="hero-in enter">
+    <h1>Thank you. That's everything.</h1>
+    <p>Your answers are in. Here is your 2026 at a glance.</p>
+    <div class="snap">
+      <h2>Your 2026 snapshot</h2>
+      <div class="who">${esc(short(a['S1.1'] === 'Other healthcare business (please specify)' ? (S.other['S1.1'] || 'Healthcare business') : a['S1.1']))}${a['S1.3'] ? ' · ' + esc(a['S1.3']) : ''}${a['S1.2'] ? ', ' + esc(a['S1.2']) : ''}</div>
+      <dl>${rows.map(r => `<div class="row"><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+    </div>
+    <div class="actions">
+      <a class="btn btn-light" style="display:inline-flex;align-items:center;text-decoration:none" href="${wa}" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button class="btn-line" data-act="restart">Submit another business</button>
+    </div></div></section>`;
+}
+
+render();
+</script>
+</body>
+</html>
